@@ -1,0 +1,12 @@
+*
+!app.py
+!requirements.txt
+!data/
+data/*
+!data/demo.json
+!templates/
+!templates/**
+!static/
+!static/**
+!Dockerfile
+!.dockerignore

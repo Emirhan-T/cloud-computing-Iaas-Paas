@@ -1,0 +1,24 @@
+[Unit]
+Description=Bulut Market e-commerce demo
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=bulut-market
+Group=bulut-market
+WorkingDirectory=/opt/bulut-market
+EnvironmentFile=/etc/bulut-market.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/bulut-market/.venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 4 --access-logfile - --error-logfile - app:create_app()
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/bulut-market/instance
+
+[Install]
+WantedBy=multi-user.target

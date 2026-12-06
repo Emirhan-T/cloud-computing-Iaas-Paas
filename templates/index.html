@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e2b">
+  <title>Bulut Market — Yaşama küçük bir dokunuş</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="announcement">Günlük yaşama küçük, güzel dokunuşlar. <span>Online Retail koleksiyonu</span></div>
+  <header class="header wrap">
+    <a class="brand" href="/" aria-label="Bulut Market ana sayfa"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M11 27a9 9 0 1 1 1-18 11 11 0 0 1 21 4 7 7 0 0 1-1 14Z" fill="currentColor"/></svg>bulut<span>market</span><i></i></a>
+    <nav aria-label="Ana menü"><button class="nav-tab active" data-view="shop" aria-selected="true">Mağaza</button><button class="nav-tab" data-view="dashboard" aria-selected="false">Satış paneli <span class="live-dot"></span></button></nav>
+    <button class="cart-trigger" id="open-cart" aria-label="Sepeti aç"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Sepetim</span><b id="cart-count">0</b></button>
+  </header>
+  <main class="wrap">
+    <section id="shop-view">
+      <div class="hero">
+        <div class="hero-copy"><p class="eyebrow">EVİNİZİN YENİ FAVORİLERİ</p><h1>Küçük şeyler,<br>güzel yaşamlar.</h1><p>Evine renk, gününe keyif katan<br>küçük keşiflerle tanış.</p><a class="button light" href="#collection">Koleksiyonu keşfet</a><div class="hero-note"><span>✦</span> Günlük hayat için özenle seçildi</div></div>
+        <div class="hero-art" aria-hidden="true"><div class="art-circle"></div><svg viewBox="0 0 490 340"><ellipse cx="255" cy="301" rx="179" ry="20" fill="#0a211e" opacity=".2"/><path d="M275 123h111l-10 157H283Z" fill="#d8b890"/><path d="M296 130v-23a35 35 0 0 1 70 0v23" fill="none" stroke="#efdabd" stroke-width="10"/><path d="M302 171h55M306 184h47" stroke="#ae885f" stroke-width="3"/><path d="M138 196h91v82a13 13 0 0 1-13 13h-65a13 13 0 0 1-13-13Z" fill="#f4f0e7"/><path d="M229 210h9a24 24 0 0 1 0 48h-9" fill="none" stroke="#f4f0e7" stroke-width="12"/><ellipse cx="183" cy="196" rx="45" ry="10" fill="#d6d9cc"/><ellipse cx="183" cy="197" rx="34" ry="5" fill="#956d4b"/><path d="M161 167c-16-24 17-26 0-49m30 49c-16-24 17-26 0-49" fill="none" stroke="#a7bdb0" stroke-width="3" stroke-linecap="round"/><path d="M85 218q-15-40 8-57 23 17 8 57v63H85Z" fill="#d69172"/><ellipse cx="93" cy="281" rx="16" ry="5" fill="#c78165"/><path d="M93 165v-21m0 16c-30-2-38-18-34-30 22 1 33 12 34 30Zm0-7c20-8 26-24 18-34-19 7-21 19-18 34Z" fill="#a5b995"/><circle cx="390" cy="80" r="5" fill="#dfb77c"/><path d="M111 76v22m-11-11h22M397 222v16m-8-8h16" stroke="#e4d3ae" stroke-width="2"/></svg><div class="art-label">Sade. Sıcak. Sana özel.</div></div>
+      </div>
+      <div class="benefits"><span><b>✧</b> Seçilmiş ürünler</span><span><b>◇</b> Ev & yaşam koleksiyonu</span><span><b>◎</b> Kolay alışveriş</span><span><b>↻</b> Güncellenen stoklar</span></div>
+      <section id="collection" class="collection">
+        <div class="section-heading"><div><p class="eyebrow muted">BULUT SEÇKİSİ</p><h2>Biraz ilham, biraz keşif.</h2></div><span id="product-count" class="secondary">Ürünler yükleniyor…</span></div>
+        <div class="filters"><div id="categories" class="category-tabs" aria-label="Ürün kategorileri"><button class="chip active" data-category="Tümü">Tümü</button><button class="chip" data-category="Ev & Yaşam">Ev & Yaşam</button><button class="chip" data-category="Mutfak">Mutfak</button><button class="chip" data-category="Çanta & Aksesuar">Çanta & Aksesuar</button></div><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Bir şeyler keşfet…" aria-label="Ürün ara"></label></div>
+        <div id="products" class="product-grid" aria-live="polite"><p class="empty">Koleksiyon hazırlanıyor…</p></div>
+      </section>
+    </section>
+    <section id="dashboard-view" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow muted">MAĞAZANIN NABZI</p><h1>Satış paneli</h1><p class="secondary">Siparişleri ve stokları tek yerden takip et.</p></div><span class="badge">Demo ortamı</span></div>
+      <div class="sim-panel"><div><div class="sim-title"><span id="sim-dot" class="status-dot"></span><h2>Canlı satış akışı</h2><span id="sim-status" class="secondary">Hazır</span></div><p>Ayrı gönderici, Excel siparişlerini 3 saniyede bir HTTP ile iletir. Gönderici açık olmalıdır.</p><div class="progress"><div id="sim-progress"></div></div><small id="sim-position">0 / 120 sipariş</small></div><div class="sim-actions"><button id="toggle-simulation" class="button primary">Akışı başlat</button><button id="reset-simulation" class="button outline">Demoyu sıfırla</button></div></div>
+      <div class="stats"><article><span>Toplam satış tutarı</span><strong id="metric-revenue">£0,00</strong><small>İşlenen siparişlerin toplamı</small></article><article><span>Sipariş sayısı</span><strong id="metric-orders">0</strong><small>Mağaza + veri akışı</small></article><article><span>Satılan ürün adedi</span><strong id="metric-units">0</strong><small>Toplam ürün miktarı</small></article><article><span>Kalan stok</span><strong id="metric-stock">0</strong><small>Demo başlangıç stoklarından</small></article></div>
+      <div class="dashboard-grid"><section class="panel"><div class="panel-heading"><h2>Son siparişler</h2><span class="badge" id="connection-status">Bağlanıyor</span></div><div class="table-scroll"><table><thead><tr><th>Sipariş</th><th>Kaynak</th><th>Saat</th><th>Tutar</th></tr></thead><tbody id="orders"><tr><td colspan="4" class="empty">Henüz sipariş yok.</td></tr></tbody></table></div></section><section class="panel"><div class="panel-heading"><h2>En çok satılanlar</h2></div><div id="top-products"><p class="empty">İlk satışla birlikte burada görünecek.</p></div></section></div>
+      <p class="data-note">Online Retail II veri setinden seçilmiş ürün ve fatura kalemleri kullanılır. Tarihsel kayıtlar hızlandırılarak oynatılır; stoklar demo için üretilmiştir. Tutarlar GBP (£) cinsindedir.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand footer-brand" href="/">bulut<span>market</span><i></i></a><p>Yaşama küçük bir dokunuş.</p><span>Bulut bilişim ders projesi · Demo mağaza</span></footer>
+  <dialog id="cart-dialog"><div class="cart-shell"><div class="cart-heading"><div><p class="eyebrow muted">GÜZEL SEÇİMLER</p><h2>Sepetim</h2></div><button id="close-cart" class="icon-button" aria-label="Sepeti kapat">×</button></div><div id="cart-items"></div><div class="cart-bottom"><div class="cart-total"><span>Toplam</span><strong id="cart-total">£0,00</strong></div><button class="button primary" id="checkout">Demo siparişi oluştur</button><p>Demo alışveriştir. Ödeme alınmaz.</p></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="error-banner" role="alert" hidden></div>
+</body>
+</html>

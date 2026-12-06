@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+instance/
+.env
+.DS_Store
+data/online_retail_II.xlsx
+dist/
+*.pem
+*.key
+.deploy/
+
+# Yerel yayınlama ve belge önizleme dosyaları
+.publish/
+outputs/rapor/rendered/
+outputs/rapor/final-render/
+outputs/rapor/first16-hashes.json
+outputs/rapor/build_report.py
+
+# Yerel gizli ayarlar ve veritabanları
+.env.*
+*.db
+.bulut-paas-db.json
